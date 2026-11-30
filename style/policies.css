@@ -1,0 +1,87 @@
+@font-face {
+  font-family: alan-sans;
+  src: url("../assets/fonts/AlanSans-VariableFont_wght.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: righteous;
+  src: url("../assets/fonts/Righteous-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+.policy-page,
+.policy-footer {
+  background: #0f0f0f;
+  color: #f7f7f7;
+  font-family: alan-sans, sans-serif;
+}
+
+.policy-content {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
+}
+
+.policy-page h1,
+.policy-page h2 {
+  font-family: righteous, sans-serif;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.policy-page h1 {
+  margin-block: 1rem 1.5rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.policy-page h2 {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.policy-page section {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #303930;
+  scroll-margin-top: 1rem;
+}
+
+.policy-page p {
+  margin-top: 0.8rem;
+  color: #dfdfdf;
+  line-height: 1.65;
+}
+
+.policy-navigation,
+.policy-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+}
+
+.policy-footer {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #303930;
+  font-size: 0.9rem;
+}
+
+.policy-footer nav {
+  justify-content: center;
+}
+
+.policy-page a {
+  color: #b5e5b5;
+  text-underline-offset: 0.2em;
+}
+
+.policy-footer a {
+  color: #f7f7f7;
+  text-decoration: none;
+}
+
+.policy-page a:focus-visible,
+.policy-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

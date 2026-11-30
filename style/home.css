@@ -127,7 +127,17 @@
 }
 
 .subsec-2-info-video video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.subsec-2-info-video canvas {
   width: calc(70vw - 150px);
+  min-width: 0;
+  object-fit: contain;
   margin-left: 1rem;
   margin-right: 2rem;
 }
@@ -211,6 +221,8 @@
 }
 .subsec-4-info-chart {
   width: 60%;
+  min-width: 0;
+  aspect-ratio: 100 / 65;
 }
 .subsec-4-info-chart canvas{
   border-radius: 1rem;
@@ -497,7 +509,7 @@
     font-family: alan-sans;
     margin-bottom: 1rem;
   }
-  .subsec-2-info-video video {
+  .subsec-2-info-video canvas {
     margin-top: 1rem;
     width: calc(100% - 2rem);
     margin-left: 1rem;

@@ -7,20 +7,13 @@ export default function Single_gpu_benchmark() {
     const chart_box = document.getElementById("subsec-4-info-chart");
     if (!chart_box) return;
 
-    // Initialize chart first
     const existing = echarts.getInstanceByDom(chart_box);
     if (existing) existing.dispose();
     const chart = echarts.init(chart_box);
 
     function resizePreviewBox() {
-      const width = chart_box.offsetWidth;
-      const height = width * 0.65;
-      chart_box.style.height = `${height}px`;
-      if (chart) chart.resize();
+      chart.resize();
     }
-
-    // Initial sizing
-    resizePreviewBox();
 
     const benchmarks = ["4.1 Lynx Sofa", "Barbershop", "Laundromat"];
     const gpu_3090 = [95, 50, 32];

@@ -5,7 +5,7 @@ import cbr_runpod from "../../assets/images/cbr+runpod.svg";
 import padlock from "../../assets/images/padlock.svg";
 import cbr_vs_others from "../../assets/images/cbr-vs-other.png";
 import price_chart from "../../assets/images/price-comparision.png";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,14 +19,12 @@ import Home_ld from "../component/home_ld";
 import  Navbar from "../component/navbar"
 
 export default function home() {
-  const lenisRef = useRef(null);
-
   const { cbr_video_info, single_gpu_benchmark } = store();
   // const single_gpu_benchmark = store((state) => state.single_gpu_benchmark)
   useEffect(() => {
     
-    section2();
-    chart_section();
+    const cleanUpDemo = section2();
+    const chartTrigger = chart_section();
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -40,20 +38,21 @@ export default function home() {
       infinite: false,
     });
 
-    lenisRef.current = lenis;
-
     // Sync Lenis with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const tick = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(tick);
 
     gsap.ticker.lagSmoothing(0);
     // Cleanup
     return () => {
+      gsap.ticker.remove(tick);
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
+      chartTrigger.kill();
+      cleanUpDemo();
     };
   }, []);
   return (
@@ -101,7 +100,9 @@ export default function home() {
               muted
               playsInline
               preload="auto"
+              aria-hidden="true"
             ></video>
+            <canvas id="cbr_video_preview" role="img" aria-label="Cloud Blender Render workflow preview" />
           </div>
         </div>
       </div>

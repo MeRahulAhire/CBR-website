@@ -1,7 +1,6 @@
 // @ts-nocheck
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
 import store from "./store";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -9,21 +8,48 @@ gsap.registerPlugin(ScrollTrigger);
 // Section 2 scroll animation
 export const section2 = () => {
   const video = document.getElementById("cbr_video_demo");
+  const canvas = document.getElementById("cbr_video_preview");
+  const context = canvas.getContext("2d");
+  let progress = 0;
 
   video.pause();
 
-  ScrollTrigger.create({
+  function seekToProgress() {
+    if (video.seeking || !Number.isFinite(video.duration)) return;
+
+    const time = progress * video.duration;
+    if (Math.abs(video.currentTime - time) > 0.01) {
+      video.currentTime = time;
+    }
+  }
+
+  function showFrame() {
+    if (video.seeking || video.readyState < video.HAVE_CURRENT_DATA) return;
+
+    if (context) {
+      if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+      }
+      context.drawImage(video, 0, 0);
+    }
+    seekToProgress();
+  }
+
+  video.addEventListener("loadeddata", showFrame);
+  video.addEventListener("seeked", showFrame);
+  showFrame();
+
+  const trigger = ScrollTrigger.create({
     trigger: ".lp-s2",
     start: "top top",
     end: "+=900%",
     pin: true,
     scrub: 1, // Small smoothing value
     onUpdate: (self) => {
-      const time = self.progress * video.duration;
-      const scroll_percent = self.progress * 100;
-      if (Math.abs(video.currentTime - time) > 0.01) {
-        video.currentTime = time;
-      }
+      progress = self.progress;
+      seekToProgress();
+      const scroll_percent = progress * 100;
 
       // Get current state value directly using getState()
       const currentInfo = store.getState().cbr_video_info;
@@ -55,13 +81,19 @@ export const section2 = () => {
       }
     },
   });
+
+  return () => {
+    trigger.kill();
+    video.removeEventListener("loadeddata", showFrame);
+    video.removeEventListener("seeked", showFrame);
+  };
 };
 
 export const chart_section = () => {
 
   const { single_gpu_benchmark, set_single_gpu_benchmark } = store.getState();
   // const set_single_gpu_benchmark = store.getState().set_single_gpu_benchmark;
-  ScrollTrigger.create({
+  return ScrollTrigger.create({
     trigger: ".lp-s4",
     start: "top top",
     end: "+=50%",
