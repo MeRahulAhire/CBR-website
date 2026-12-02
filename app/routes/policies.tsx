@@ -48,7 +48,11 @@ export default function Policies() {
 
         <section id="contact">
           <h2>Contact</h2>
-          <p>Rahul Ahire<br />GSTIN 27CVFPA4035H1ZW</p>
+          <p>
+            Rahul Ahire<br />
+            GSTIN 27CVFPA4035H1ZW<br />
+            D408, Aura County, Ubale Nagar, Wagholi, Pune, 412207
+          </p>
           <p>For questions about an offer, order, refund, or privacy, email <a href="mailto:info@rahulahire.com">info@rahulahire.com</a>.</p>
         </section>
       </div>
